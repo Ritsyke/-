@@ -37,4 +37,5 @@ public record Entry(DateOnly Date, Kind Kind, long Amount, int AccountId,
     int? CategoryId = null, int? DestinationId = null, int? GoalId = null, string Comment = "") : IEntity
 {
     public int Id { get; set; }
+    public string SearchKey => Comment.ToUpperInvariant();
 }
