@@ -1,0 +1,49 @@
+<UserControl x:Class="Desktop.Views.PlansView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,12,8">
+            <StackPanel.Resources>
+                <DataTemplate x:Key="Plan">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel>
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                    <Button Content="Внести" Command="{Binding DataContext.ContributeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" Visibility="{Binding IsGoal, Converter={StaticResource Visible}}"/>
+                                    <Button Content="Изменить" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" />
+                                    <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" Style="{StaticResource Delete}" Visibility="{Binding IsBudget, Converter={StaticResource Visible}}"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource Strong}"/>
+                            </DockPanel>
+                            <ProgressBar Maximum="100" Value="{Binding Progress.Percent, Mode=OneWay}" Foreground="{Binding Color}" Background="#E6EAF3"
+                                         Height="10" BorderThickness="0" Margin="0,12,0,7"/>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" Style="{StaticResource Note}"/>
+                                <TextBlock Text="{Binding Percent}" Foreground="{Binding Color}" FontWeight="Bold" Margin="0,0,14,0"/>
+                                <TextBlock Text="{Binding Description}" Style="{StaticResource Note}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </StackPanel.Resources>
+            <DockPanel Margin="0,0,0,10">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="+ Лимит" Command="{Binding NewBudgetCommand}"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Лимиты" Style="{StaticResource Section}" Margin="0,0,18,0"/>
+                    <Button Content="‹" Command="{Binding PreviousCommand}"/>
+                    <TextBlock Text="{Binding Month}" VerticalAlignment="Center" TextAlignment="Center" Width="140"/>
+                    <Button Content="›" Command="{Binding NextCommand}"/>
+                </StackPanel>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Empty}" Tag="{Binding Budgets.Count}" Text="Установите лимит для всех расходов или одной категории."/>
+            <ItemsControl ItemsSource="{Binding Budgets}" ItemTemplate="{StaticResource Plan}"/>
+            <DockPanel Margin="0,16,0,10">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="+ Цель" Command="{Binding NewGoalCommand}"/>
+                <TextBlock Text="Цели накопления" Style="{StaticResource Section}"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Empty}" Tag="{Binding Goals.Count}" Text="Укажите сумму и дату, затем внесите деньги со счёта."/>
+            <ItemsControl ItemsSource="{Binding Goals}" ItemTemplate="{StaticResource Plan}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

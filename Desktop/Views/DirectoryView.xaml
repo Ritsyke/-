@@ -1,0 +1,59 @@
+<UserControl x:Class="Desktop.Views.DirectoryView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,12,10">
+            <DockPanel Margin="0,6,0,12">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="+ Счёт" Command="{Binding NewAccountCommand}"/>
+                <TextBlock Text="Счета в рублях" Style="{StaticResource Section}"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Empty}" Tag="{Binding Accounts.Count}" Text="Добавьте первый счёт, например «Карта»."/>
+            <ItemsControl ItemsSource="{Binding Accounts}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="{Binding Action}" Command="{Binding DataContext.ArchiveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" />
+                                    <Button Content="Изменить" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" />
+                                    <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" Style="{StaticResource Delete}"/>
+                                </StackPanel>
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource Strong}" Text="{Binding Balance}" Margin="6,0,12,0"/>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Strong}" Text="{Binding Item.Name}"/>
+                                    <TextBlock Style="{StaticResource Note}" Text="{Binding Status}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <DockPanel Margin="0,6,0,12">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="+ Категория" Command="{Binding NewCategoryCommand}"/>
+                <TextBlock Text="Категории" Style="{StaticResource Section}"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Empty}" Tag="{Binding Categories.Count}" Text="Создайте категорию расхода и категорию дохода."/>
+            <ItemsControl ItemsSource="{Binding Categories}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+
+                                    <Button Content="Изменить" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" />
+                                    <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Item}" Style="{StaticResource Delete}"/>
+                                </StackPanel>
+                                <Ellipse Width="14" Height="14" Fill="{Binding Item.Color}" Margin="0,0,14,0"/>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Strong}" Text="{Binding Name}"/>
+                                    <TextBlock Style="{StaticResource Note}" Text="{Binding Type}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
